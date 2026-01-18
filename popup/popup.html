@@ -1,0 +1,52 @@
+<!-- <body class="bg-gray-900 text-white w-80 h-96 flex flex-col"> -->
+
+  <!-- <div class="p-3 border-b border-gray-700"> -->
+    <!-- <h1 class="text-lg font-bold">🔒 Security X-Ray</h1> -->
+    <!-- <p id="risk" class="text-sm mt-1"></p> -->
+  <!-- </div> -->
+
+  <!-- <div class="p-2 flex gap-2"> -->
+    <!-- <button data-filter="ALL" class="filter">All</button> -->
+    <!-- <button data-filter="HIGH" class="filter text-red-400">High</button> -->
+    <!-- <button data-filter="MEDIUM" class="filter text-yellow-400">Medium</button> -->
+  <!-- </div> -->
+	<!-- <div id="trustBadge" class="mt-2 text-sm font-semibold px-2 py-1 rounded"></div> -->
+
+  <!-- <div id="issues" class="flex-1 overflow-y-auto p-2 space-y-2"></div> -->
+
+  <!-- <script src="popup.js"></script> -->
+<!-- </body> -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Security X-Ray</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body class="popup">
+  <div class="container">
+
+    <div class="header">
+      <div class="title">🔒 Security X-Ray</div>
+      <div id="trustBadge" class="badge"></div>
+      <div id="riskScore" class="risk"></div>
+    </div>
+<button id="exportBtn" class="export-btn">⬇ Export Excel</button>
+<button id="rescanBtn" class="rescan-btn">🔄 Rescan</button>
+
+
+    <div class="filters">
+      <button data-filter="ALL" class="filter active">All</button>
+      <button data-filter="HIGH" class="filter high">High</button>
+      <button data-filter="MEDIUM" class="filter medium">Medium</button>
+    </div>
+
+    <div id="issues" class="issues"></div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "NO_CSP",
+    "severity": "HIGH",
+    "match": "missing-header:content-security-policy",
+    "fix": "Add CSP header to prevent XSS"
+  },
+  {
+    "id": "WEAK_COOKIE",
+    "severity": "MEDIUM",
+    "match": "cookie-missing:Secure",
+    "fix": "Set Secure flag on cookies"
+  }
+]

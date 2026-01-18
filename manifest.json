@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Security X-Ray",
+  "version": "1.0.0",
+  "description": "Developer-focused security scanner for websites",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+  "service_worker": "background/background.js"
+},
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/content.js"
+      ]
+    }
+  ]
+}

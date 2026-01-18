@@ -1,0 +1,307 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 340px;
+  height: 480px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color: #e5e7eb;
+}
+
+.container {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.badge {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.secure {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.badge.risky {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.badge.critical {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.risk {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #93c5fd;
+}
+
+.filters {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.filter {
+  flex: 1;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.filter.active {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.filter.high {
+  color: #fca5a5;
+}
+
+.filter.medium {
+  color: #fde68a;
+}
+
+.issues {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.issue {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-left: 4px solid;
+  border-radius: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.issue.high {
+  border-left-color: #ef4444;
+}
+
+.issue.medium {
+  border-left-color: #f59e0b;
+}
+
+.issue-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.issue-url {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.issue-fix {
+  font-size: 12px;
+  margin-top: 4px;
+  color: #cbd5f5;
+}
+
+.issue-group {
+  margin-bottom: 12px;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 6px;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #93c5fd;
+  margin-bottom: 6px;
+}
+
+.group-category {
+  font-weight: bold;
+}
+
+.group-location {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.group-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.group-header:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.group-toggle {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.issue-list {
+  margin-top: 6px;
+}
+
+.issue-list.collapsed {
+  display: none;
+}
+.copy-btn {
+  margin-left: 6px;
+  font-size: 11px;
+  background: transparent;
+  border: 1px solid #334155;
+  color: #93c5fd;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.copy-btn:hover {
+  background: #1e293b;
+}
+.owasp-badge {
+  margin-left: 6px;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+/* Severity icons */
+.issue.high::before {
+  content: "⛔ ";
+}
+
+.issue.medium::before {
+  content: "⚠️ ";
+}
+
+.issue.low::before {
+  content: "ℹ️ ";
+}
+
+/* Group icon */
+.group-category::before {
+  content: "📁 ";
+}
+
+/* Smooth animation */
+.issue-group {
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.issue-list {
+  transition: max-height 0.25s ease, opacity 0.25s ease;
+  overflow: hidden;
+}
+
+.issue-list.collapsed {
+  max-height: 0;
+  opacity: 0;
+}
+.empty-state {
+  text-align: center;
+  padding: 30px 10px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.empty-state span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+.filter {
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.filter:hover {
+  transform: scale(1.05);
+}
+.export-btn {
+  margin-top: 8px;
+  width: 100%;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #1e293b;
+}
+.latest-version {
+  font-size: 11px;
+  margin-top: 4px;
+  color: #93c5fd;
+}
+.popup {
+  width: 420px;
+  min-height: 540px;
+}
+.issue {
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.issue-fix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rescan-btn {
+  width: 100%;
+  margin-top: 6px;
+  background: #020617;
+  border: 1px solid #334155;
+  color: #e5e7eb;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rescan-btn:hover {
+  background: #1e293b;
+}
+.export-btn {
+  transition: opacity 0.2s ease;
+}
